@@ -1,0 +1,209 @@
+/* CAJS — Global Layout */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
+}
+
+body {
+    margin: 0;
+    background: var(--bg-primary);
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: var(--page-gutter);
+}
+
+.section {
+    padding-block: var(--section-padding);
+    background: var(--bg-primary);
+}
+
+.section-alternate {
+    background: var(--bg-secondary);
+}
+
+.section-light {
+    background: var(--bg-light);
+    color: var(--text-on-light);
+}
+
+.section-light h1,
+.section-light h2,
+.section-light h3,
+.section-light h4,
+.section-light .eyebrow {
+    color: var(--text-heading-on-light);
+}
+
+.section-light .text-muted {
+    color: #65584e;
+}
+
+/* Landing screen */
+
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: calc(100vh - var(--header-height));
+    min-height: calc(100svh - var(--header-height));
+
+    background-color: #0a0807;
+    background-image: url("../assets/images/branding/backdrop-4k.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+/* Introduction */
+
+.introduction .container {
+    max-width: 1000px;
+}
+
+.introduction h1 {
+    margin-top: var(--space-md);
+}
+
+.intro-text {
+    max-width: 680px;
+    margin: 0 auto var(--space-lg);
+    color: var(--text-secondary);
+}
+
+/* Services */
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+/* Footer */
+
+.site-footer {
+    padding-block: var(--space-xl);
+    background: var(--bg-primary);
+    border-top: 1px solid var(--border-colour);
+}
+
+.footer-logo {
+    width: 140px;
+    max-height: 100px;
+    object-fit: contain;
+    margin: 0 auto var(--space-md);
+}
+
+.copyright {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-bottom: 0;
+}
+
+/* CAJS — Consistent Dark Sections */
+
+.section,
+.section-light,
+.section-alternate {
+    position: relative;
+
+    padding: clamp(64px, 9vw, 140px) 0;
+
+    color: var(--text-primary);
+
+    border-top: 1px solid var(--border-colour);
+}
+
+.section {
+    background: #100d0c;
+}
+
+.section-light,
+.section-alternate {
+    background: #171210;
+}
+
+.section .container {
+    width: 100%;
+    max-width: 1440px;
+
+    margin-inline: auto;
+    padding-inline: clamp(24px, 6vw, 90px);
+}
+
+.section-light .text-muted {
+    color: var(--text-secondary);
+}
+
+.section h2 {
+    margin-bottom: 32px;
+}
+
+.section p {
+    max-width: 760px;
+}
+
+.text-centre p {
+    margin-inline: auto;
+}
+
+.introduction .container {
+    max-width: 1000px;
+}
+
+.service-card {
+    background: #100d0c;
+    border: 1px solid var(--border-colour);
+}
+
+.accent-line {
+    background: var(--copper-gradient);
+    height: 2px;
+    width: 80px;
+}
+
+@media (max-width: 600px) {
+    .section {
+        padding-block: 64px;
+    }
+
+    .section .container {
+        padding-inline: 24px;
+    }
+
+    .section h2 {
+        margin-bottom: 24px;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+}

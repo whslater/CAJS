@@ -1,0 +1,31 @@
+:root {
+    /* CAJS — Signature Copper Finish */
+
+    --brand-background: #100d0c;
+    --brand-accent: #b85f48;
+    --brand-heading: #d48a60;
+
+    --bg-primary: #100d0c;
+    --bg-secondary: #171210;
+    --bg-elevated: #241915;
+    --bg-light: #171210;
+
+    --colour-copper: #d48a60;
+    --colour-copper-dark: #713c2b;
+    --colour-copper-light: #e9b28a;
+
+    --text-primary: #d8c7b9;
+    --text-secondary: #99877b;
+    --text-heading: #d48a60;
+
+    --accent-primary: #b85f48;
+    --accent-hover: #e9b28a;
+
+    --border-colour: rgba(184, 95, 72, 0.22);
+
+    /* Signature metallic gradient */
+
+    --copper-gradient: linear-gradient(135deg, #f97a47 0%, #7b3b2c 50%, #b85f48 100%);
+
+    --copper-shadow: 0 1px 1px rgba(0, 0, 0, 0.9), 0 3px 6px rgba(0, 0, 0, 0.5);
+}

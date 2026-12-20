@@ -1,0 +1,344 @@
+/* CAJS — Website Components */
+
+/* Navigation */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    height: var(--header-height);
+
+    background: #0a0807;
+    color: #ffffff;
+
+    border-bottom: 1px solid rgba(184, 95, 72, 0.25);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    height: 100%;
+    max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: var(--page-gutter);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.brand-logo {
+    width: 100px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.logo-white {
+    display: block;
+}
+
+.logo-black {
+    display: none;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2vw, 36px);
+}
+
+.site-nav a {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.site-nav a:hover {
+    color: var(--accent-hover);
+}
+
+.nav-contact {
+    border: 1px solid var(--accent-primary);
+    padding: 10px 18px;
+}
+
+.menu-toggle {
+    display: none;
+    padding: 8px;
+    background: transparent;
+    border: 0;
+    color: inherit;
+}
+
+.menu-toggle svg {
+    width: 28px;
+    height: 28px;
+}
+
+/* Scroll indicator */
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--colour-copper);
+    white-space: nowrap;
+}
+
+.scroll-indicator span {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+}
+
+.scroll-indicator svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* Buttons */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    min-height: 48px;
+    padding: 12px 24px;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    transition:
+        background var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.button-outline {
+    border: 1px solid var(--accent-primary);
+    color: var(--colour-copper);
+}
+
+.button-outline:hover {
+    background: var(--accent-primary);
+    color: var(--bg-primary);
+}
+
+.button svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Decorative elements */
+
+.accent-line {
+    width: 64px;
+    height: 1px;
+    background: var(--accent-primary);
+    margin: var(--space-md) auto;
+}
+
+/* Service cards */
+
+.service-card {
+    padding: var(--space-lg);
+    border: 1px solid var(--border-colour);
+
+    transition:
+        border-color var(--transition-normal),
+        transform var(--transition-normal);
+}
+
+.service-card:hover {
+    border-color: var(--accent-primary);
+    transform: translateY(-4px);
+}
+
+.service-card > svg {
+    width: 36px;
+    height: 36px;
+    color: var(--accent-primary);
+    stroke-width: 1.5;
+    margin-bottom: var(--space-md);
+}
+
+.service-card h3 {
+    margin-bottom: var(--space-sm);
+}
+
+.service-card p {
+    margin-bottom: 0;
+}
+
+/* Temporary content placeholders */
+
+.content-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+
+    min-height: 220px;
+    margin-top: var(--space-md);
+    padding: var(--space-lg);
+
+    border: 1px dashed var(--border-colour);
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.content-placeholder svg {
+    width: 36px;
+    height: 36px;
+    color: var(--accent-primary);
+    stroke-width: 1.5;
+}
+
+.content-placeholder p {
+    margin: 0;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--colour-copper);
+    outline-offset: 5px;
+}
+
+/* =========================================
+   CAJS — Copper Header
+   ========================================= */
+
+.site-header,
+.site-header.is-light,
+.site-header.is-scrolled {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: #100d0c;
+    color: #b85f48;
+
+    border-bottom: 1px solid var(--border-colour);
+}
+
+.header-inner {
+    width: 100%;
+    max-width: 1800px;
+
+    padding-inline: clamp(24px, 4vw, 80px);
+}
+
+/* Original logo with metallic copper overlay */
+
+.brand-logo {
+    display: block;
+
+    width: 115px;
+    height: 48px;
+
+    background: var(--copper-gradient);
+
+    -webkit-mask: url("../assets/images/branding/Logo%20Solo%20White.png") center / contain
+        no-repeat;
+
+    mask: url("../assets/images/branding/Logo%20Solo%20White.png") center / contain no-repeat;
+
+    filter: drop-shadow(0 2px 3px #000000);
+}
+
+/* Main navigation */
+
+.site-nav {
+    gap: clamp(18px, 2.5vw, 40px);
+}
+
+.site-nav a {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    background-image: var(--copper-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    filter: drop-shadow(0 2px 2px #000000);
+}
+
+.site-nav a:hover,
+.button:hover {
+    background-image: none;
+
+    color: var(--colour-copper-light);
+    -webkit-text-fill-color: var(--colour-copper-light);
+}
+
+/* Contact button */
+
+.nav-contact,
+.button-outline {
+    border: 1px solid var(--brand-accent);
+    border-radius: 2px;
+}
+
+.button-outline:hover {
+    background: rgba(184, 95, 72, 0.12);
+}
+
+/* Menu icon */
+
+.menu-toggle {
+    color: var(--brand-accent);
+}
+
+/* Mobile header */
+
+@media (max-width: 1000px) {
+    .header-inner {
+        padding-inline: 24px;
+    }
+
+    .brand-logo {
+        width: 95px;
+        height: 40px;
+    }
+
+    .site-nav {
+        background: #100d0c;
+        gap: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .header-inner {
+        padding-inline: 20px;
+    }
+
+    .brand-logo {
+        width: 85px;
+        height: 36px;
+    }
+}

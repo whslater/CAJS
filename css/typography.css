@@ -1,0 +1,130 @@
+/* =========================================
+   CAJS — Signature Typography
+   ========================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap");
+
+body {
+    font-family: "Manrope", Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.8;
+    color: var(--text-primary, #d8c7b9);
+}
+
+/* Main headings */
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: 0.015em;
+
+    color: var(--brand-heading, #d48a60);
+
+    margin: 0 0 24px;
+}
+
+h1 {
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+}
+
+h2 {
+    font-size: clamp(2.4rem, 4.5vw, 4rem);
+}
+
+h3 {
+    font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+}
+
+h4 {
+    font-size: 1.5rem;
+}
+
+/* Signature copper lettering */
+
+h1,
+h2,
+h3,
+h4,
+.copper-text,
+.site-nav a,
+.button,
+.eyebrow,
+.scroll-indicator span {
+    color: var(--brand-heading, #d48a60);
+    text-shadow: var(--copper-shadow);
+}
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    h1,
+    h2,
+    h3,
+    h4,
+    .copper-text,
+    .site-nav a,
+    .button,
+    .eyebrow,
+    .scroll-indicator span {
+        background-image: var(--copper-gradient);
+        background-clip: text;
+        -webkit-background-clip: text;
+
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+
+        text-shadow: none;
+
+        filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.8));
+    }
+}
+
+/* Body text */
+
+p {
+    margin: 0 0 24px;
+    line-height: 1.8;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 200ms ease;
+}
+
+a:hover {
+    color: var(--accent-hover);
+}
+
+/* Small uppercase labels */
+
+.eyebrow {
+    display: inline-block;
+
+    font-family: "Manrope", Arial, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+
+    margin-bottom: 20px;
+}
+
+.text-muted {
+    color: var(--text-secondary);
+}
+
+.text-centre {
+    text-align: center;
+}
+
+/* Accessible text selection */
+
+::selection {
+    background: #b85f48;
+    color: #ffffff;
+}
