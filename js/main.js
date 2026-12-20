@@ -55,6 +55,35 @@ document.addEventListener('DOMContentLoaded', () => {
         reducedMotion.addEventListener('change', schedulePreview);
         updatePreview();
     }
+    // The 1.5% scroll drift stays well inside the image's 5% overscan.
+    const workshopMedia = document.querySelector('.workshop-media');
+    if (workshopMedia) {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let framePending = false;
+        function updateWorkshop() {
+            framePending = false;
+            if (reducedMotion.matches) {
+                workshopMedia.style.removeProperty('--workshop-shift');
+                return;
+            }
+            const bounds = workshopMedia.getBoundingClientRect();
+            if (!bounds.height || bounds.bottom < 0 || bounds.top > window.innerHeight) return;
+            const progress = Math.min(1, Math.max(0, (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height)));
+            const shift = (progress - .5) * 2 * bounds.height * .015;
+            workshopMedia.style.setProperty('--workshop-shift', shift.toFixed(2) + 'px');
+        }
+        function scheduleWorkshop() {
+            if (!framePending) {
+                framePending = true;
+                window.requestAnimationFrame(updateWorkshop);
+            }
+        }
+        window.addEventListener('scroll', scheduleWorkshop, { passive: true });
+        window.addEventListener('resize', scheduleWorkshop);
+        window.addEventListener('pageshow', scheduleWorkshop);
+        reducedMotion.addEventListener('change', scheduleWorkshop);
+        updateWorkshop();
+    }
     const year = document.getElementById('current-year');
     if (year) year.textContent = new Date().getFullYear();
 });
