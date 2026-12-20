@@ -336,30 +336,70 @@ h3 {
 [hidden] {
     display: none !important;
 }
+.section.workshop-section {
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+.workshop-section > .container {
+    max-width: none;
+    padding: 0;
+    margin: 0;
+}
 .workshop-grid {
+    --workshop-height: calc(100svh - var(--header-height));
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(32px, 5vw, 80px);
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) calc(var(--workshop-height) * 2 / 3);
+    gap: 0;
+    align-items: stretch;
 }
 .workshop-copy {
     min-width: 0;
-    padding-block: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(32px, 5vw, 80px);
+}
+.workshop-copy > * {
+    max-width: 100%;
+}
+.workshop-copy h2 {
+    max-width: 640px;
+}
+.workshop-copy .accent-line {
+    margin: 8px auto 28px;
+}
+.workshop-button:hover {
+    background: var(--copper-light);
+    color: var(--bg-primary);
 }
 .workshop-copy p {
     max-width: 480px;
 }
 .workshop-button {
+    min-height: 56px;
+    max-width: 100%;
+    padding: 16px 28px;
+    border: 1px solid var(--copper-light);
     border-radius: 6px;
+    background: linear-gradient(135deg, #f97a47, #e9b28a);
+    color: var(--bg-primary);
+    font-size: .82rem;
+    font-weight: 700;
+    text-shadow: none;
+    box-shadow: 0 6px 24px rgba(184, 95, 72, .2);
 }
 .workshop-image {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: center;
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    display: block;
+    width: calc(var(--workshop-height) * 2 / 3);
+    height: var(--workshop-height);
+    max-width: none;
+    margin: 0;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    border: 0;
+    border-radius: 0;
 }
 .inline-link {
     color: var(--copper-light);
@@ -373,7 +413,7 @@ h3 {
     margin-top: 32px;
 }
 .instagram-updates {
-    margin-top: clamp(48px, 7vw, 96px);
+    padding: clamp(48px, 7vw, 96px) var(--page-gutter);
 }
 .feed-heading {
     display: flex;
@@ -472,14 +512,6 @@ h3 {
     object-fit: cover;
 }
 @media (max-width: 900px) {
-    .workshop-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-    }
-    .workshop-image {
-        max-width: 580px;
-        margin-inline: auto;
-    }
     .instagram-feed {
         grid-auto-columns: calc((100% - 24px) / 2);
     }
@@ -617,5 +649,20 @@ h3 {
     }
     .introduction .container {
         filter: none;
+    }
+}
+
+/* Stack when a viewport-height photo would leave too little room for the copy. */
+@media (max-width: 900px), (max-aspect-ratio: 1 / 1), (max-height: 600px) {
+    .workshop-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .workshop-copy {
+        padding: 64px var(--page-gutter);
+    }
+    .workshop-image {
+        width: 100%;
+        height: auto;
+        max-width: none;
     }
 }
