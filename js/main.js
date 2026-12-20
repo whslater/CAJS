@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
         reducedMotion.addEventListener('change', schedulePreview);
         updatePreview();
     }
-    // The 1.5% scroll drift stays well inside the image's 5% overscan.
+    // Visible centre-screen motion eases into a 4% limit inside the 5% overscan.
     const workshopMedia = document.querySelector('.workshop-media');
     if (workshopMedia) {
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -68,9 +68,10 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             const bounds = workshopMedia.getBoundingClientRect();
             if (!bounds.height || bounds.bottom < 0 || bounds.top > window.innerHeight) return;
-            const progress = Math.min(1, Math.max(0, (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height)));
-            const shift = (progress - .5) * 2 * bounds.height * .015;
-            workshopMedia.style.setProperty('--workshop-shift', shift.toFixed(2) + 'px');
+            const maxShift = bounds.height * .04;
+            const distance = window.innerHeight / 2 - (bounds.top + bounds.height / 2);
+            const shift = Math.tanh(distance / (maxShift / .15)) * maxShift;
+            workshopMedia.style.setProperty('--workshop-shift', (shift / bounds.height * 100).toFixed(3) + '%');
         }
         function scheduleWorkshop() {
             if (!framePending) {
@@ -87,4 +88,3 @@ document.addEventListener('DOMContentLoaded', () => {
     const year = document.getElementById('current-year');
     if (year) year.textContent = new Date().getFullYear();
 });
-

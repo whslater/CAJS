@@ -242,6 +242,7 @@ h3 {
     padding: 12px 24px;
 }
 .button-outline {
+    border-radius: 6px;
     border: 1px solid #b85f48;
 }
 .button-outline:hover {
@@ -370,25 +371,8 @@ h3 {
 .workshop-copy .accent-line {
     margin: 8px auto 28px;
 }
-.workshop-button:hover {
-    background: var(--copper-light);
-    color: var(--bg-primary);
-}
 .workshop-copy p {
     max-width: 480px;
-}
-.workshop-button {
-    min-height: 56px;
-    max-width: 100%;
-    padding: 16px 28px;
-    border: 1px solid var(--copper-light);
-    border-radius: 6px;
-    background: linear-gradient(135deg, #f97a47, #e9b28a);
-    color: var(--bg-primary);
-    font-size: .82rem;
-    font-weight: 700;
-    text-shadow: none;
-    box-shadow: 0 6px 24px rgba(184, 95, 72, .2);
 }
 .workshop-media {
     position: relative;
@@ -549,10 +533,6 @@ h3 {
     }
     .feed-heading h3 {
         font-size: 1.8rem;
-    }
-    .workshop-button {
-        max-width: 100%;
-        padding-inline: 16px;
     }
 }
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
