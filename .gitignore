@@ -23,3 +23,5 @@ vendor/
 
 # Build output
 dist/
+# Generated publishing output
+_site/

@@ -1,0 +1,77 @@
+name: Publish CAJS website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */6 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.gate.outputs.publish }}
+    steps:
+      - name: Skip scheduled refresh until Instagram is connected
+        id: gate
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        shell: bash
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ -z "$INSTAGRAM_ACCESS_TOKEN" ]; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v6
+        if: steps.gate.outputs.publish == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        if: steps.gate.outputs.publish == 'true'
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/configure-pages@v5
+        if: steps.gate.outputs.publish == 'true'
+      - name: Build static website
+        if: steps.gate.outputs.publish == 'true'
+        run: node scripts/build-site.mjs
+      - name: Refresh Instagram media when connected
+        if: steps.gate.outputs.publish == 'true'
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        shell: bash
+        run: |
+          if [ -n "$INSTAGRAM_ACCESS_TOKEN" ]; then
+            node scripts/sync-instagram.mjs
+          else
+            echo "Instagram is not connected; publishing the profile-link fallback."
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.gate.outputs.publish == 'true'
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

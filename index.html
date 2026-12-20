@@ -19,6 +19,7 @@
 
         <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
         <script src="js/main.js" defer></script>
+        <script src="js/instagram.js" defer></script>
     </head>
 
     <body>
@@ -121,14 +122,15 @@
                 <div class="container">
                     <span class="eyebrow">Our craftsmanship</span>
 
-                    <h2>Selected Projects</h2>
+                    <h2>Recent Projects</h2>
 
                     <p class="text-muted">A showcase of our recent work.</p>
 
-                    <div class="content-placeholder">
-                        <i data-lucide="images"></i>
-                        <p>Project gallery coming soon.</p>
-                    </div>
+                    <div class="project-gallery" id="project-gallery" tabindex="0" role="region" aria-label="Recent project photographs; swipe or use arrow keys to browse" hidden></div>
+                    <p class="gallery-fallback" id="projects-fallback">
+                        Explore our latest projects on
+                        <a class="inline-link" href="https://www.instagram.com/cajs_joinery/">Instagram @cajs_joinery</a>.
+                    </p>
                 </div>
             </section>
 
@@ -160,15 +162,30 @@
             <!-- Social -->
             <section class="section section-alternate" id="social" data-theme="dark">
                 <div class="container">
-                    <span class="eyebrow">Behind the scenes</span>
-
-                    <h2>From the Workshop</h2>
-
-                    <p>Follow our latest work and updates on Instagram.</p>
-                    <a class="button button-outline" href="https://www.instagram.com/cajs.uk/">
-                        <i data-lucide="instagram" aria-hidden="true"></i>
-                        Follow @cajs.uk
-                    </a>
+                    <div class="workshop-grid">
+                        <div class="workshop-copy text-centre">
+                            <span class="eyebrow">Behind the scenes</span>
+                            <h2>From the Workshop</h2>
+                            <div class="accent-line" aria-hidden="true"></div>
+                            <p>From the first cut to the finishing touches, see the care and craftsmanship that goes into our work.</p>
+                            <p class="text-muted">Follow our latest projects and updates on Instagram.</p>
+                            <a class="button button-outline workshop-button" href="https://www.instagram.com/cajs_joinery/">
+                                <i data-lucide="instagram" aria-hidden="true"></i>
+                                Follow @cajs_joinery
+                            </a>
+                        </div>
+                        <img class="workshop-image" src="assets/images/projects/workshop-showcase.jpg" width="1024" height="1536" loading="lazy" decoding="async" alt="A CAJS joiner carefully guiding a track saw across a timber panel" />
+                    </div>
+                    <div class="instagram-updates" id="instagram-updates" hidden>
+                        <div class="feed-heading">
+                            <h3>Latest on Instagram</h3>
+                            <div class="carousel-controls" aria-label="Instagram post navigation">
+                                <button class="carousel-control" type="button" id="instagram-previous" aria-label="Previous Instagram posts" aria-controls="instagram-feed">&#8592;</button>
+                                <button class="carousel-control" type="button" id="instagram-next" aria-label="Next Instagram posts" aria-controls="instagram-feed">&#8594;</button>
+                            </div>
+                        </div>
+                        <div class="instagram-feed" id="instagram-feed" tabindex="0" role="region" aria-label="Latest Instagram posts; swipe or use arrow keys to browse"></div>
+                    </div>
                 </div>
             </section>
 
@@ -183,9 +200,9 @@
 
                     <div class="contact-links">
                         <a class="contact-email" href="mailto:carpentryandjoinerysolutions@gmail.com">carpentryandjoinerysolutions@gmail.com</a>
-                        <a class="button button-outline" href="https://www.instagram.com/cajs.uk/">
+                        <a class="button button-outline" href="https://www.instagram.com/cajs_joinery/">
                             <i data-lucide="instagram" aria-hidden="true"></i>
-                            @cajs.uk on Instagram
+                            @cajs_joinery on Instagram
                         </a>
                     </div>
                 </div>
